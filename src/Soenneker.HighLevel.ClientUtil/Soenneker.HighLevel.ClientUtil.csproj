@@ -46,7 +46,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.HighLevel.Client" Version="11.0.370" />
+        <PackageReference Include="Soenneker.HighLevel.Client" Version="11.0.373" />
         <PackageReference Include="Soenneker.HighLevel.OpenApiClient" Version="11.0.180" />
     </ItemGroup>
     <ItemGroup>
