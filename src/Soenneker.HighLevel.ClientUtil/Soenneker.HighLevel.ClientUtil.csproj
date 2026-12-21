@@ -50,6 +50,6 @@
         <PackageReference Include="Soenneker.HighLevel.OpenApiClient" Version="11.0.184" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Soenneker.Extensions.Configuration" Version="11.0.924" />
+        <PackageReference Include="Soenneker.Extensions.Configuration" Version="11.0.925" />
     </ItemGroup>
 </Project>
