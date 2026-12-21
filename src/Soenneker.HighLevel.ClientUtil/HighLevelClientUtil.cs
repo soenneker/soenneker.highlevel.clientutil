@@ -16,23 +16,23 @@ namespace Soenneker.HighLevel.ClientUtil;
 /// <inheritdoc cref="IHighLevelClientUtil" />
 public sealed class HighLevelClientUtil : IHighLevelClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly SingletonDictionary<HighLevelOpenApiClient> _clients;
-    private readonly IHighLevelHttpClient _httpClientUtil;
     private readonly IConfiguration _configuration;
 
     public HighLevelClientUtil(IHighLevelHttpClient httpClientUtil, IConfiguration configuration)
     {
-        _httpClientUtil = httpClientUtil;
         _configuration = configuration;
-        _clients = new SingletonDictionary<HighLevelOpenApiClient>(CreateClient);
+        _clients = new SingletonDictionary<HighLevelOpenApiClient>();
+        _clients.SetInitialization(httpClientUtil, CreateClient);
     }
 
-    private async ValueTask<HighLevelOpenApiClient> CreateClient(string apiKey, CancellationToken token)
+    private static async ValueTask<HighLevelOpenApiClient> CreateClient(IHighLevelHttpClient httpClientUtil, string apiKey, CancellationToken token)
     {
-        HttpClient httpClient = await _httpClientUtil.Get(apiKey, token)
+        HttpClient httpClient = await httpClientUtil.Get(apiKey, token)
                                                      .NoSync();
 
-        var adapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+        var adapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
         return new HighLevelOpenApiClient(adapter);
     }
